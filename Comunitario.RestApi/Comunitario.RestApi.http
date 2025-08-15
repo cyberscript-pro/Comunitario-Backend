@@ -1,0 +1,6 @@
+@Comunitario.RestApi_HostAddress = http://localhost:5286
+
+GET {{Comunitario.RestApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

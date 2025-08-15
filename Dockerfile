@@ -1,0 +1,25 @@
+﻿FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+WORKDIR /app
+EXPOSE 8080
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src
+
+COPY ["Comunitario.RestApi/Comunitario.RestApi.csproj", "Comunitario.RestApi/"]
+COPY ["Comunitario.Application/Comunitario.Application.csproj", "Comunitario.Application/"]
+COPY ["Comunitario.Infrastructure/Comunitario.Infrastructure.csproj", "Comunitario.Infrastructure/"]
+COPY ["Comunitario.Domain/Comunitario.Domain.csproj", "Comunitario.Domain/"]
+RUN dotnet restore "Comunitario.RestApi/Comunitario.RestApi.csproj"
+COPY . .
+WORKDIR "/src/Comunitario.RestApi"
+RUN dotnet build "Comunitario.RestApi.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "Comunitario.RestApi.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT["dotnet", "Comunitario.RestApi.dll"] 
