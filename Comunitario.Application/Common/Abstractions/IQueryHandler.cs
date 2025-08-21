@@ -1,4 +1,6 @@
-namespace EnviosYa.Application.Common.Abstractions;
+using Comunitario.Application.Common.ResultHandler;
+
+namespace Comunitario.Application.Common.Abstractions;
 
 public interface IQueryHandler<in TQuery, TResponse> 
     where TQuery : IQuery<TResponse>

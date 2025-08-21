@@ -7,7 +7,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <Folder Include="Features\Auth\Login\Commands\" />
+      <Folder Include="Features\Auth\Login\Exceptions\" />
       <Folder Include="Features\Auth\Queries\" />
+      <Folder Include="Features\User\Commands\" />
     </ItemGroup>
 
     <ItemGroup>
